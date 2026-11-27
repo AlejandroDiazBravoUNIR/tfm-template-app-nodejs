@@ -1,0 +1,19 @@
+name: CI (pull request)
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  ci:
+    if: ${{ vars.PLATFORM_READY == 'true' }}
+    uses: AlejandroDiazBravoUNIR/tfm-reusable-workflows/.github/workflows/container-ci.yml@main
+    with:
+      runtime: ${{ vars.RUNTIME }}
+      tech_version: ${{ vars.TECH_VERSION }}
+      app_version: ${{ vars.APP_VERSION }}
+      push: false
+      deploy: false

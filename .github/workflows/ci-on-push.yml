@@ -1,0 +1,32 @@
+name: CI/CD (push a main)
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: deploy-${{ github.repository }}
+  cancel-in-progress: false
+
+jobs:
+  ci-cd:
+    if: ${{ vars.PLATFORM_READY == 'true' }}
+    uses: AlejandroDiazBravoUNIR/tfm-reusable-workflows/.github/workflows/container-ci.yml@main
+    with:
+      runtime: ${{ vars.RUNTIME }}
+      tech_version: ${{ vars.TECH_VERSION }}
+      app_version: ${{ vars.APP_VERSION }}
+      push: true
+      deploy: true
+      aws_role_arn: ${{ vars.AWS_ROLE_ARN }}
+      aws_region: ${{ vars.AWS_REGION }}
+      ecr_repository: ${{ vars.ECR_REPOSITORY }}
+      ecs_cluster: ${{ vars.ECS_CLUSTER }}
+      ecs_service: ${{ vars.ECS_SERVICE }}
+      task_family: ${{ vars.TASK_FAMILY }}
+      container_name: ${{ vars.CONTAINER_NAME }}
